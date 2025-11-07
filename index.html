@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Info Viewer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="landing-page">
+        <div class="landing-content">
+            <h1>System Info Viewer</h1>
+            <p class="subtitle">Get comprehensive insights about your device and browser</p>
+            
+            <button class="btn-start" id="startBtn">
+                <i class="fas fa-rocket"></i> Start Analysis
+            </button>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="feature-title">Hardware Details</h3>
+                    <p class="feature-desc">View CPU cores, memory, and device specifications</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="feature-title">Browser Info</h3>
+                    <p class="feature-desc">Discover your browser version and capabilities</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Performance</h3>
+                    <p class="feature-desc">Monitor RAM usage and battery status</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3 class="feature-title">Network Stats</h3>
+                    <p class="feature-desc">Check connection type and speed metrics</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <div class="loading-text">Analyzing your system...</div>
+        <div class="loading-progress">
+            <div class="loading-progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+    
+    <div class="app-container" id="appContainer">
+        <button class="dark-mode-toggle" id="darkModeToggle">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <div class="container">
+            <header>
+                <h1>System Info Viewer</h1>
+                <p class="subtitle">Comprehensive system information at your fingertips</p>
+            </header>
+
+            <div class="dashboard">
+                <!-- System Info Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-desktop"></i>
+                        <h2>System Information</h2>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Platform:</span>
+                        <span class="info-value" id="platform">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">User Agent:</span>
+                        <span class="info-value" id="userAgent">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Logical Cores:</span>
+                        <span class="info-value" id="logicalCores">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Device Memory:</span>
+                        <span class="info-value" id="deviceMemory">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Max Touch Points:</span>
+                        <span class="info-value" id="maxTouchPoints">Detecting...</span>
+                    </div>
+                </div>
+
+                <!-- Browser Info Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-globe"></i>
+                        <h2>Browser Information</h2>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Browser:</span>
+                        <span class="info-value" id="browserName">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Version:</span>
+                        <span class="info-value" id="browserVersion">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Cookies Enabled:</span>
+                        <span class="info-value" id="cookiesEnabled">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Online Status:</span>
+                        <span class="info-value" id="onlineStatus">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Language:</span>
+                        <span class="info-value" id="language">Detecting...</span>
+                    </div>
+                </div>
+
+                <!-- Performance Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h2>Performance</h2>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">CPU Cores:</span>
+                        <span class="info-value" id="cpuCores">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">RAM Usage:</span>
+                        <span class="info-value" id="ramUsage">Detecting...</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="ramProgress"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span>0%</span>
+                            <span id="ramPercent">Detecting...</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Battery Status:</span>
+                        <span class="info-value" id="batteryStatus">Detecting...</span>
+                    </div>
+                    <div class="battery-container" id="batteryContainer">
+                        <div class="battery">
+                            <div class="battery-level" id="batteryLevel"></div>
+                        </div>
+                        <span id="batteryPercent">Detecting...</span>
+                    </div>
+                </div>
+
+                <!-- Network Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-wifi"></i>
+                        <h2>Network</h2>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Connection Type:</span>
+                        <span class="info-value" id="connectionType">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Effective Type:</span>
+                        <span class="info-value" id="effectiveType">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Downlink:</span>
+                        <span class="info-value" id="downlink">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">RTT:</span>
+                        <span class="info-value" id="rtt">Detecting...</span>
+                    </div>
+                    <div class="network-status">
+                        <i class="fas fa-circle network-icon pulse" id="networkIcon"></i>
+                        <div class="network-info">
+                            <div class="info-item">
+                                <span class="info-label">Save Data:</span>
+                                <span class="info-value" id="saveData">Detecting...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screen Info Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-expand"></i>
+                        <h2>Screen Information</h2>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Resolution:</span>
+                        <span class="info-value" id="screenResolution">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Color Depth:</span>
+                        <span class="info-value" id="colorDepth">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Orientation:</span>
+                        <span class="info-value" id="orientation">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Pixel Ratio:</span>
+                        <span class="info-value" id="pixelRatio">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Viewport Size:</span>
+                        <span class="info-value" id="viewportSize">Detecting...</span>
+                    </div>
+                </div>
+
+                <!-- Location Info Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h2>Location</h2>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Geolocation:</span>
+                        <span class="info-value" id="geolocation">Click to detect</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Timezone:</span>
+                        <span class="info-value" id="timezone">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Local Time:</span>
+                        <span class="info-value" id="localTime">Detecting...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">IP Address:</span>
+                        <span class="info-value" id="ipAddress">Detecting...</span>
+                    </div>
+                    <button class="btn-refresh" id="getLocationBtn" style="margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-location-arrow"></i> Get Location
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-refresh" id="refreshBtn">
+                <i class="fas fa-sync-alt"></i> Refresh Data
+            </button>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
